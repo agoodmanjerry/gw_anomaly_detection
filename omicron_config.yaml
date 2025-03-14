@@ -1,34 +1,33 @@
-omicron:
-  data_cache: "/home/jerry/app/data_cache"
-  sample_rate: 16384
-  frame_format: gwf
-  H1: 
-    start: 1238172987
-    end: 1238174011
-    # end: 1238181179
-    channel:
-      H1:GWOSC-16KHZ_R1_STRAIN
-  L1:
-    start: 1238205073
-    end: 1238228885
-    channel:
-      L1:GWOSC-16KHZ_R1_STRAIN
-  working_dir: "/home/jerry/app/omicron"
-  parameter:
-    clustering: "TIME"
-    fftplan: "FFTW_ESTIMATE"
-    triggerratemax: 100000
-    qrange: [3.3166, 108.0]
-    frequencyrange: [32.0, 2048.0]
-    clusterdt: 0.5
-    mismatchmax: 0.2
-    snrthreshold: 5.0
-    psdlength: 124
-    timing: [64, 4]
-  output:
-    directory: /home/jerry/app/omicron/triggers
-    products: triggers
-    verbosity: 1
-    format: hdf5
-    ntriggermax: 10000000.0
-    merge_directory: /home/jerry/app/omicron/triggers/merge
+data_cache: "/home/jerry/app/data_cache"
+sample_rate: 16384
+frame_format: gwf
+H1: 
+  start: 1238172987
+  end: 1238174011
+  # end: 1238181179
+  channel:
+    H1:GWOSC-16KHZ_R1_STRAIN
+L1:
+  start: 1238205073
+  end: 1238228885
+  channel:
+    L1:GWOSC-16KHZ_R1_STRAIN
+working_dir: "/home/jerry/app/omicron"
+parameter:
+  clustering: "TIME"
+  fftplan: "FFTW_ESTIMATE"
+  triggerratemax: 100000
+  qrange: [3.3166, 108.0]
+  frequencyrange: [32.0, 2048.0]
+  clusterdt: 0.5
+  mismatchmax: 0.2
+  snrthreshold: 5.0
+  psdlength: 124
+  timing: [64, 4]
+output:
+  directory: /home/jerry/app/omicron/triggers
+  products: triggers
+  verbosity: 1
+  format: hdf5
+  ntriggermax: 10000000.0
+  merge_directory: /home/jerry/app/omicron/triggers/merge
