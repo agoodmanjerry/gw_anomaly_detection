@@ -31,3 +31,10 @@ output:
   format: hdf5
   ntriggermax: 10000000.0
   merge_directory: /home/jerry/app/omicron/triggers/merge
+s3:
+  access_key: XRIYL1052YCQ125N75UM
+  secret_key: XES9mLNbxAWKZC1AUcYFlGd7ByyXXSYw5yB3UrwM
+  host_base: https://s3-west.nrp-nautilus.io
+  bucket: cchou
+  common_prefix: O3_data/
+  upload_dir: 'test/omicron'

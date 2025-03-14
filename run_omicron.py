@@ -6,6 +6,7 @@ import h5py
 import numpy as np
 import argparse
 from gw_anomaly_detection.data.fetch_data import fetch_data
+from gw_anomaly_detection.data.s3_utils import S3_session
 
 parser = argparse.ArgumentParser()
 
@@ -85,7 +86,7 @@ DATA        CHANNELS         {omicron_config[ifo]['channel']}\n
         os.mkdir(output_dir)
     # os.system(f"omicron {start} {end} parameters.txt strict")
 
-    # Gather trigger info and upload to s3
+    # Merge trigger info into one file
     h5s = glob.glob(f"{output_dir}/{channel}/*.h5")
     h5s = sorted(h5s)
     infos = []
@@ -103,6 +104,15 @@ DATA        CHANNELS         {omicron_config[ifo]['channel']}\n
             data=data,
         )
     print(f"Triggers are written to {merge_file_name}.")
+
+    # Upload to S3 bucket
+    s3 = S3_session(omicron_config['s3'])
+    file_name = merge_file_name
+    upload_dir = omicron_config['s3']['upload_dir']
+    s3.upload(
+        file_name=file_name,
+        upload_dir=upload_dir,
+    )
 
 
 if __name__ == "__main__":
