@@ -2,6 +2,8 @@
 import os
 import glob
 import yaml
+import h5py
+import numpy as np
 import argparse
 from gw_anomaly_detection.data.fetch_data import fetch_data
 
@@ -19,7 +21,6 @@ def main():
         omicron_config = yaml.safe_load(file)
 
     sample_rate = omicron_config['sample_rate']
-    frame_format = omicron_config['frame_format']
     start = omicron_config[ifo]['start']
     end = omicron_config[ifo]['end']
     data_cache = omicron_config['data_cache']
@@ -34,7 +35,7 @@ def main():
     #     start=start,
     #     end=end,
     #     sample_rate=sample_rate,
-    #     format=frame_format,
+    #     format="gwf",
     #     data_cache=data_cache,
     # )
 
@@ -45,41 +46,63 @@ def main():
         for gwf in gwfs:
             st = gwf.split('-')[-2]
             du = gwf.split('-')[-1].split('.')[0]
-            file.writelines(f"{ifo[0]} {omicron_config[ifo]['channel']} {st} {du} {gwf}\n")
+            channel = list({omicron_config[ifo]['channel']})[0]
+            ch = channel.replace(":", "_")
+            ch = ch.replace("-", "_")
+            file.writelines(f"{ifo[0]} {ch} {st} {du} {gwf}\n")
 
     # Generate parameters.txt
     if not os.path.exists(working_dir):
         os.mkdir(working_dir)
     
     omicron_parameters = f"""# Omicron parameter file\n
-PARAMETER CLUSTERING       {omicron_config['parameter']['clustering']}
-PARAMETER FFTPLAN          {omicron_config['parameter']['fftplan']}
-PARAMETER TRIGGERRATEMAX   {omicron_config['parameter']['triggerratemax']}
-PARAMETER QRANGE           {omicron_config['parameter']['qrange'][0]} {omicron_config['parameter']['qrange'][1]}
-PARAMETER FREQUENCYRANGE   {omicron_config['parameter']['frequencyrange'][0]} {omicron_config['parameter']['frequencyrange'][1]}
-PARAMETER CLUSTERDT        {omicron_config['parameter']['clusterdt']}
-PARAMETER MISMATCHMAX      {omicron_config['parameter']['mismatchmax']}
-PARAMETER SNRTHRESHOLD     {omicron_config['parameter']['snrthreshold']} 
-PARAMETER PSDLENGTH        {omicron_config['parameter']['psdlength']}
-PARAMETER TIMING           {omicron_config['parameter']['timing'][0]} {omicron_config['parameter']['timing'][1]}\n
-OUTPUT    DIRECTORY        {omicron_config['output']['directory']}
-OUTPUT    PRODUCTS         {omicron_config['output']['products']}
-OUTPUT    VERBOSITY        {omicron_config['output']['verbosity']}
-OUTPUT    FORMAT           {omicron_config['output']['format']}
-OUTPUT    NTRIGGERMAX      {omicron_config['output']['ntriggermax']}\n
-DATA      SAMPLEFREQUENCY  {sample_rate}
-DATA      FFL              f"{data_cache}/frames.lcf"
-DATA      CHANNELS         {omicron_config[ifo]['channel']}\n
+PARAMETER   CLUSTERING       {omicron_config['parameter']['clustering']}
+PARAMETER   FFTPLAN          {omicron_config['parameter']['fftplan']}
+PARAMETER   TRIGGERRATEMAX   {omicron_config['parameter']['triggerratemax']}
+PARAMETER   QRANGE           {omicron_config['parameter']['qrange'][0]} {omicron_config['parameter']['qrange'][1]}
+PARAMETER   FREQUENCYRANGE   {omicron_config['parameter']['frequencyrange'][0]} {omicron_config['parameter']['frequencyrange'][1]}
+PARAMETER   CLUSTERDT        {omicron_config['parameter']['clusterdt']}
+PARAMETER   MISMATCHMAX      {omicron_config['parameter']['mismatchmax']}
+PARAMETER   SNRTHRESHOLD     {omicron_config['parameter']['snrthreshold']} 
+PARAMETER   PSDLENGTH        {omicron_config['parameter']['psdlength']}
+PARAMETER   TIMING           {omicron_config['parameter']['timing'][0]} {omicron_config['parameter']['timing'][1]}\n
+OUTPUT      DIRECTORY        {omicron_config['output']['directory']}
+OUTPUT      PRODUCTS         {omicron_config['output']['products']}
+OUTPUT      VERBOSITY        {omicron_config['output']['verbosity']}
+OUTPUT      FORMAT           {omicron_config['output']['format']}
+OUTPUT      NTRIGGERMAX      {omicron_config['output']['ntriggermax']}\n
+DATA        SAMPLEFREQUENCY  {sample_rate}
+DATA        FFL              {data_cache}/frames.lcf
+DATA        CHANNELS         {omicron_config[ifo]['channel']}\n
     """
     with open(f"{working_dir}/parameters.txt", 'w') as file:
         file.write(omicron_parameters)
 
     # Run Omicron
-    # os.chdir(working_dir)
-    # os.mkdir(omicron_config['output']['directory'])
+    os.chdir(working_dir)
+    output_dir = omicron_config['output']['products']
+    if not os.path.exists(output_dir):
+        os.mkdir(output_dir)
     # os.system(f"omicron {start} {end} parameters.txt strict")
 
     # Gather trigger info and upload to s3
+    h5s = glob.glob(f"{output_dir}/{channel}/*.h5")
+    h5s = sorted(h5s)
+    infos = []
+    for h5 in h5s:
+        with h5py.File(h5, 'r') as f:
+            infos.extend(f['triggers'][:])
+
+    merge_file_name = f"{output_dir}/{ifo}-glitch_info-{start}-{end-start}.hdf5"
+    data = np.stack(infos)
+    with h5py.File(merge_file_name, 'w') as w:
+        w.create_dataset(
+            "glitch_info",
+            shape=data.shape,
+            dtype=data.dtype,
+            data=data,
+        )
+    print(f"Triggers are written to {merge_file_name}.")
 
 
 if __name__ == "__main__":
