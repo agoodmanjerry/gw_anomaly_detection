@@ -31,14 +31,14 @@ def main():
     if not os.path.exists(data_cache):
         os.mkdir(data_cache)
 
-    # fetch_data(
-    #     ifo=ifo,
-    #     start=start,
-    #     end=end,
-    #     sample_rate=sample_rate,
-    #     format="gwf",
-    #     data_cache=data_cache,
-    # )
+    fetch_data(
+        ifo=ifo,
+        start=start,
+        end=end,
+        sample_rate=sample_rate,
+        format="gwf",
+        data_cache=data_cache,
+    )
 
     # Generate frames.lcf
     gwfs = glob.glob(f"{data_cache}/{ifo}/*.gwf")
@@ -84,7 +84,7 @@ DATA        CHANNELS         {omicron_config[ifo]['channel']}\n
     output_dir = omicron_config['output']['products']
     if not os.path.exists(output_dir):
         os.mkdir(output_dir)
-    # os.system(f"omicron {start} {end} parameters.txt strict")
+    os.system(f"omicron {start} {end} parameters.txt strict")
 
     # Merge trigger info into one file
     h5s = glob.glob(f"{output_dir}/{channel}/*.h5")
