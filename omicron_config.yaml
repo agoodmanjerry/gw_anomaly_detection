@@ -5,13 +5,11 @@ H1:
   start: 1238172987
   end: 1238174011
   # end: 1238181179
-  channel:
-    H1:GWOSC-16KHZ_R1_STRAIN
+  channel: H1:GWOSC-16KHZ_R1_STRAIN
 L1:
   start: 1238205073
   end: 1238228885
-  channel:
-    L1:GWOSC-16KHZ_R1_STRAIN
+  channel: L1:GWOSC-16KHZ_R1_STRAIN
 working_dir: "/home/jerry/app/omicron"
 parameter:
   clustering: "TIME"

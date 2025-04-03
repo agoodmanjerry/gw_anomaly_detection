@@ -47,22 +47,24 @@ class S3_session(boto3.Session):
                 Bucket=Bucket,
                 Delimiter='/',
             )
+            file_list = [f"s3://{Bucket}/" + item['Prefix'] for item in response['CommonPrefixes']]
         else:
             response = self.s3client.list_objects_v2(
                 Bucket=Bucket,
                 Delimiter='/',
-                Prefix=Prefix,
-            )      
+                Prefix=Prefix+"/",
+            )
         try:
-            for prefix in response['CommonPrefixes']:
-                print(f"DIR s3://{Bucket}/{prefix['Prefix']}")
+            if not Silent:
+                for prefix in response['CommonPrefixes']:
+                    print(f"DIR s3://{Bucket}/{prefix['Prefix']}")
         except KeyError:
             pass
         try:
             if not Silent:
                 for content in response['Contents']:
                     print(f"s3://{Bucket}/{content['Key']}")
-            file_list = [item['Key'] for item in response['Contents']]
+            file_list = [f"s3://{Bucket}/" + item['Key'] for item in response['Contents']]
         except KeyError:
             pass
         return file_list
@@ -105,6 +107,23 @@ class S3_session(boto3.Session):
                 file_name,
             )
 
+        return 0
+
+    def download(
+            self,
+            file: str,
+            target_file: str,
+    ):
+        try:
+            self.s3client.download_file(
+                Bucket=self.bucket,
+                Key=file,
+                Filename=target_file,
+            )
+            print(f"{file} downloaded to {target_file}")
+        except Exception as e:
+            print(str(e))
+            return 1
         return 0
 
     def upload(
