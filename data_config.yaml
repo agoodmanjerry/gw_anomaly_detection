@@ -12,6 +12,8 @@ data:
     L1:
       start: 1238166018
       end: 1238772909
+  sample_rate: 16384
+  format: "gwf"
   data_cache: "/home/jerry/app/data_cache"
   asd_cache: "/home/jerry/opt/repo/gw-anomaly-detection/asds"
   processing:

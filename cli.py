@@ -4,7 +4,7 @@ import os
 import multiprocessing
 import argparse
 import copy
-from gwpy.timeseries import TimeSeries
+from gw_anomaly_detection.data.fetch_data import fetch_data
 from gw_anomaly_detection.data.segments import read_segment_files
 from gw_anomaly_detection.data.segments import whole_segment
 from gw_anomaly_detection.data.s3_utils import S3_session
@@ -41,24 +41,18 @@ def full_process(config, s3):
     # Loading strain and asd into data cache.
     s3 = S3_session(config['s3'])
     background_interval = config['data']['background']['sample_interval']
-    # print("Downloading data from s3 bucket...")
-    # for ifo in ifos:
-    #     s3.fetch_data(
-    #         ifo=ifo,
-    #         start=background_interval[ifo]['start'],
-    #         end=background_interval[ifo]['end'],
-    #         data_cache=data_cache,
-    #     )
+    sample_rate = config['data']['sample_rate']
+    format = config['data']['format']
 
     print("Downloading data from https://gwosc.org...")
     for ifo in ifos:
-        ts = TimeSeries.fetch_open_data(
+        fetch_data(
             ifo=ifo,
             start=background_interval[ifo]['start'],
             end=background_interval[ifo]['end'],
-            sample_rate=16384,
-            format='gwf',
-            host='https://gwosc.org',
+            sample_rate=sample_rate,
+            format=format,
+            data_cache=data_cache,
         )
 
     # Processing glitch.
