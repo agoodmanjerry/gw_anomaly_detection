@@ -110,7 +110,7 @@ class Waveforms():
         m1 = Mc*(1+q)**(1/5)*q**(-3/5)
         m2 = Mc*(1+q)**(1/5)*q**(2/5)
         while(m1 < 5 or m1 > 100 or m2 < 5 or m2 > 100):
-            inject_parameters = {key:bbh_priors[key].sample(1)[0] for key in bbh_priors}
+            inject_parameters = {key:bbh_priors[key].sample(1)[0] for key in ['Mc', 'q']}
             Mc, q = inject_parameters['Mc'], inject_parameters['q'] 
             m1 = Mc*(1+q)**(1/5)*q**(-3/5)
             m2 = Mc*(1+q)**(1/5)*q**(2/5)
