@@ -115,6 +115,8 @@ class Waveforms():
             m1 = Mc*(1+q)**(1/5)*q**(-3/5)
             m2 = Mc*(1+q)**(1/5)*q**(2/5)
 
+        waveform_parameters['Mc'] = Mc
+        waveform_parameters['q'] = q
         waveform_parameters['mass1'] = Mc*(1+q)**(1/5)*q**(-3/5)
         waveform_parameters['mass2'] = Mc*(1+q)**(1/5)*q**(2/5)
         waveform_parameters['f_ref'] = 10
