@@ -120,7 +120,7 @@ class S3_session(boto3.Session):
                 Key=file,
                 Filename=target_file,
             )
-            print(f"{file} downloaded to {target_file}")
+            print(f"s3://{self.bucket}/{file} downloaded to {target_file}")
         except Exception as e:
             print(str(e))
             return 1
@@ -137,7 +137,7 @@ class S3_session(boto3.Session):
         try:
             upload_file_name = file_name.split('/')[-1]
             key = f"{upload_dir}/{upload_file_name}"
-            print(f"Uploading {key} to {self.bucket}/{key}...")
+            print(f"Uploading {file_name} to s3://{self.bucket}/{key}...")
             response = self.s3client.upload_file(
                 Filename=file_name,
                 Bucket=self.bucket,
