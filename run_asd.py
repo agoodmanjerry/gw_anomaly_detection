@@ -99,6 +99,7 @@ def main():
             format="txt",
         )
         print(f"ASD written to {output_file}.")
+        os.remove(gwf_file)
 
     # Upload ASDs to S3 bucket
     asds = glob.glob(f"{output_dir}/*.txt")
