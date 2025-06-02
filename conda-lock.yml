@@ -9,18 +9,18 @@
 # To update a single package to the latest version compatible with the version constraints in the source:
 #     conda-lock lock  --lockfile conda-lock.yml --update PACKAGE
 # To re-solve the entire environment, e.g. after changing a version constraint in the source file:
-#     conda-lock -f environment.yaml --lockfile conda-lock.yml
+#     conda-lock -f environment-data.yml --lockfile conda-lock.yml
 version: 1
 metadata:
   content_hash:
-    linux-64: 5253c81f27ebb55a6b08a68ae15331b0eaa747a209f62b35dda1d1c3c7888314
+    linux-64: 9b3e98f3481405d88494ddd41e7e6fce20b53fe91ec1eb35f4f0766759fd0fb5
   channels:
   - url: conda-forge
     used_env_vars: []
   platforms:
   - linux-64
   sources:
-  - environment.yaml
+  - environment-data.yml
 package:
 - name: _libgcc_mutex
   version: '0.1'
@@ -795,7 +795,7 @@ package:
     libcurl: ''
     libgcc-ng: '>=12'
     libstdcxx-ng: '>=12'
-    libxml2: '>=2.12.6,<3.0a0'
+    libxml2: '>=2.12.6,<2.14.0a0'
     libzlib: '>=1.2.13,<2.0.0a0'
     openssl: '>=3.2.1,<4.0a0'
   url: https://conda.anaconda.org/conda-forge/linux-64/davix-0.8.6-h5f3b820_0.conda
@@ -1641,6 +1641,30 @@ package:
     sha256: 340b997d57eb89c058d8f2e80d426e4716661a51efcd1d857afb2b29f59177a4
   category: main
   optional: false
+- name: healpy
+  version: 1.18.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    astropy-base: ''
+    cfitsio: '>=4.4.1,<4.4.2.0a0'
+    libgcc: '>=13'
+    libgfortran: ''
+    libgfortran5: '>=13.3.0'
+    libstdcxx: '>=13'
+    libzlib: '>=1.3.1,<2.0a0'
+    matplotlib-base: ''
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python_abi: 3.10.*
+    scipy: ''
+  url: https://conda.anaconda.org/conda-forge/linux-64/healpy-1.18.0-py310h126c518_1.conda
+  hash:
+    md5: 43e77efcbec1cb797d31ceb1772be2d4
+    sha256: 91c4e3ffe338e83c9ccec432b55f94903d5e87e1a471b5177691938ead2fab6c
+  category: main
+  optional: false
 - name: hpack
   version: 4.0.0
   manager: conda
@@ -1885,6 +1909,19 @@ package:
     sha256: 3d2f20ee7fd731e3ff55c189db9c43231bc8bde957875817a609c227bcb295c6
   category: main
   optional: false
+- name: jplephem
+  version: '2.21'
+  manager: conda
+  platform: linux-64
+  dependencies:
+    numpy: ''
+    python: '>=3.9'
+  url: https://conda.anaconda.org/conda-forge/noarch/jplephem-2.21-pyh9b8db34_1.conda
+  hash:
+    md5: 49d0641c7ea6a218fdd5fd417d258a96
+    sha256: 8a8eb59149dde7798793af850648753153b67159d9fcaf83c886583f257c9909
+  category: main
+  optional: false
 - name: jupyter_client
   version: 8.6.3
   manager: conda
@@ -1993,6 +2030,244 @@ package:
     sha256: 99df692f7a8a5c27cd14b5fb1374ee55e756631b9c3d659ed3ee60830249b238
   category: main
   optional: false
+- name: lal
+  version: 7.6.1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    fftw: '>=3.3.10,<4.0a0'
+    libgcc: '>=13'
+    liblal: 7.6.1
+    ligo-segments: ''
+    numpy: ''
+    python: '>=3.10,<3.11.0a0'
+    python-lal: 7.6.1
+    python-ligo-lw: ''
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lal-7.6.1-fftw_py310h1c29c45_100.conda
+  hash:
+    md5: a971cb5825d8d39a2dbf8aa1c8f86876
+    sha256: 98ceb121abfc7ff8e7c00e4141acae6829242ce4ce7e7c133b775b23c8fed322
+  category: main
+  optional: false
+- name: lalapps
+  version: 10.0.2
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    cfitsio: '>=4.4.1,<4.4.2.0a0'
+    gsl: '>=2.7,<2.8.0a0'
+    h5py: ''
+    lal: '>=7.6.0'
+    lalburst: '>=2.0.0'
+    lalframe: '>=3.0.0'
+    lalinference: '>=4.1.0'
+    lalinspiral: '>=5.0.0'
+    lalmetaio: '>=4.0.0'
+    lalpulsar: '>=7.1.0'
+    lalsimulation: '>=6.1.0'
+    libframel: '>=8.41.3,<9.0a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalburst: '>=2.0.6,<3.0a0'
+    liblalframe: '>=3.0.6,<4.0a0'
+    liblalinference: '>=4.1.8,<5.0a0'
+    liblalinspiral: '>=5.0.2,<6.0a0'
+    liblalmetaio: '>=4.0.5,<5.0a0'
+    liblalpulsar: '>=7.1.0,<8.0a0'
+    liblalsimulation: '>=6.1.0,<7.0a0'
+    libmetaio: '>=8.5.1,<9.0a0'
+    ligo-segments: ''
+    numpy: ''
+    pillow: ''
+    python: '>=3.10,<3.11.0a0'
+    python-ligo-lw: '>=1.7.0'
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalapps-10.0.2-py310h86f6490_1.conda
+  hash:
+    md5: 6fa4a0566e90f2ddac12a4ccb19389db
+    sha256: 46971c2a3a97f01ed973ee2efe2201ee88985f099c0b6222c0118e23e6132448
+  category: main
+  optional: false
+- name: lalburst
+  version: 2.0.6
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalburst: 2.0.6
+    pillow: ''
+    python: '>=3.10,<3.11.0a0'
+    python-lalburst: 2.0.6
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalburst-2.0.6-py310ha75aee5_0.conda
+  hash:
+    md5: 96fa92f2e4220f31d92ee8babdfc7902
+    sha256: 87e4fb7caa9db723ee386112c3de570518641c3ae4199d427988b633cd404a12
+  category: main
+  optional: false
+- name: lalframe
+  version: 3.0.6
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.0,<8.0a0'
+    liblalframe: 3.0.6
+    python: '>=3.10,<3.11.0a0'
+    python-lalframe: 3.0.6
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalframe-3.0.6-py310ha75aee5_0.conda
+  hash:
+    md5: 54248a32fa31f6c5e3e240cefc97022a
+    sha256: 9c429f5b3c42aae497003d68d04083c8696b1e4515b94af47ef4bc2fbf917d4c
+  category: main
+  optional: false
+- name: lalinference
+  version: 4.1.8
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    astropy-base: '>=1.1.1'
+    h5py: ''
+    icu: '>=75.1,<76.0a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalinference: 4.1.8
+    ligo-gracedb: ''
+    lscsoft-glue: '>=1.54.1'
+    matplotlib-base: '>=1.2.0'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalinference: 4.1.8
+    python-lalsimulation: '>=6.1.0'
+    python-ligo-lw: '>=1.7.0'
+    python_abi: 3.10.*
+    scipy: '>=0.9.0'
+    six: ''
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalinference-4.1.8-nompi_py310h6e31113_100.conda
+  hash:
+    md5: 6c1d691970d8c2555ccd2b96c08a2543
+    sha256: 753d537c6424e2099c0fd26a9829175b69e7300bbc969e5268882b13f257384a
+  category: main
+  optional: false
+- name: lalinference-data
+  version: 4.1.8
+  manager: conda
+  platform: linux-64
+  dependencies: {}
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalinference-data-4.1.8-ha770c72_0.conda
+  hash:
+    md5: eb6caf2436d2d69f3f65550bd6f8c1d2
+    sha256: 40983befc7938fdc61421813e86a9994a5630e34c4639cf2f9cb29cf7a2005d7
+  category: main
+  optional: false
+- name: lalinspiral
+  version: 5.0.2
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalinspiral: 5.0.2
+    ligo-segments: ''
+    python: '>=3.10,<3.11.0a0'
+    python-lalinspiral: 5.0.2
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalinspiral-5.0.2-py310ha75aee5_0.conda
+  hash:
+    md5: 2f533e6b9c1d6bac8bb26bc8b5adf885
+    sha256: 2e29d075341487f922c58dd4c6a5931d686c6dd457b3902cba9ffbe7ae802701
+  category: main
+  optional: false
+- name: lalmetaio
+  version: 4.0.5
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.0,<8.0a0'
+    liblalmetaio: 4.0.5
+    python: '>=3.10,<3.11.0a0'
+    python-lalmetaio: 4.0.5
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalmetaio-4.0.5-py310ha75aee5_2.conda
+  hash:
+    md5: fd9ad7f924bb62e570780ef9976b7935
+    sha256: 9e1072a553935bacfb220fe83c4a52147175bad7832d1ce5bae43b8ea7030ecd
+  category: main
+  optional: false
+- name: lalpulsar
+  version: 7.1.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    astropy-base: ''
+    cfitsio: '>=4.4.1,<4.4.2.0a0'
+    fftw: '>=3.3.10,<4.0a0'
+    gsl: '>=2.7,<2.8.0a0'
+    jplephem: ''
+    lalinference: '>=4.1.0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalframe: '>=3.0.6,<4.0a0'
+    liblalinference: '>=4.1.7,<5.0a0'
+    liblalpulsar: 7.1.0
+    liblalsimulation: '>=6.1.0,<7.0a0'
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalframe: '>=3.0.0'
+    python-lalinference: '>=4.1.0'
+    python-lalpulsar: 7.1.0
+    python-lalsimulation: '>=6.1.0'
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalpulsar-7.1.0-py310hd646104_0.conda
+  hash:
+    md5: 153670ecc29073731c2f23c3c061b0b8
+    sha256: 07973803839d6a7c82d9625a7a8e2f03d7b93360c3f74cd8321d78e20a8341a4
+  category: main
+  optional: false
+- name: lalpulsar-data
+  version: 7.1.0
+  manager: conda
+  platform: linux-64
+  dependencies: {}
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalpulsar-data-7.1.0-ha770c72_0.conda
+  hash:
+    md5: 69df314549eccacebc17033fc15790c7
+    sha256: baa7af0ce13fc2c0df586820e6ec76d24735a5e8322a5c31564e2573c485c666
+  category: main
+  optional: false
+- name: lalsimulation
+  version: 6.1.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    gsl: '>=2.7,<2.8.0a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.0,<8.0a0'
+    liblalsimulation: 6.1.0
+    mpmath: '>=1.0.0'
+    python: '>=3.10,<3.11.0a0'
+    python-lalsimulation: 6.1.0
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/lalsimulation-6.1.0-py310h3d19903_0.conda
+  hash:
+    md5: be4e305e832184b029eaf31ed4e02a54
+    sha256: 386bc356fa284783cb715069e7642d55a0b259db0713d66a2321ffd1aaab0674
+  category: main
+  optional: false
 - name: lalsimulation-data
   version: 6.1.0
   manager: conda
@@ -2002,6 +2277,27 @@ package:
   hash:
     md5: 91ea9f0cdd63b20be4e96e4e43025026
     sha256: 7040c7c0ec09a852b61236f7aae2d471f8ae3e2fd092cf1b3c42a5747fa2ef3e
+  category: main
+  optional: false
+- name: lalsuite
+  version: '7.25'
+  manager: conda
+  platform: linux-64
+  dependencies:
+    lal: 7.6.1.*
+    lalapps: 10.0.2.*
+    lalburst: 2.0.6.*
+    lalframe: 3.0.6.*
+    lalinference: 4.1.8.*
+    lalinspiral: 5.0.2.*
+    lalmetaio: 4.0.5.*
+    lalpulsar: 7.1.0.*
+    lalsimulation: 6.1.0.*
+    python: '>=3.10'
+  url: https://conda.anaconda.org/conda-forge/noarch/lalsuite-7.25-pyhd8ed1ab_0.conda
+  hash:
+    md5: d655403fd4837dd4a33ae9e780ab6b82
+    sha256: 2dff776a231ea5416ec88ffb9ac59816e11df0a2ebca960afb0bfca61abb1538
   category: main
   optional: false
 - name: lcms2
@@ -2571,7 +2867,7 @@ package:
     __glibc: '>=2.17,<3.0.a0'
     libgcc: '>=13'
     libstdcxx: '>=13'
-    libxml2: '>=2.13.4,<3.0a0'
+    libxml2: '>=2.13.4,<2.14.0a0'
   url: https://conda.anaconda.org/conda-forge/linux-64/libhwloc-2.11.2-default_h0d58e46_1001.conda
   hash:
     md5: 804ca9e91bcaea0824a341d55b1684f2
@@ -2619,6 +2915,23 @@ package:
     sha256: 0fa386ec61e09def59133f2e8dcfe77158eba2756ced6f04843bdeaab68891ab
   category: main
   optional: false
+- name: liblalburst
+  version: 2.0.6
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    gsl: '>=2.7,<2.8.0a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalmetaio: '>=4.0.5,<5.0a0'
+    liblalsimulation: '>=6.1.0,<7.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/liblalburst-2.0.6-h3773ae6_0.conda
+  hash:
+    md5: 659626e5a5c67aed774ffd6953ef2aa2
+    sha256: 88740674d5886cef146335f32894adaed93ec5ff618e441f2ac1270bce580ac4
+  category: main
+  optional: false
 - name: liblalframe
   version: 3.0.6
   manager: conda
@@ -2633,6 +2946,84 @@ package:
   hash:
     md5: bd02d9a68d610a4e8f4c3cd620124d04
     sha256: 181648c7be402a4ae7056029b6cde5c1c40da18b4354187dc8f951d669cc56e3
+  category: main
+  optional: false
+- name: liblalinference
+  version: 4.1.8
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    _openmp_mutex: '>=4.5'
+    gsl: '>=2.7,<2.8.0a0'
+    lalinference-data: 4.1.8
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalburst: '>=2.0.6,<3.0a0'
+    liblalframe: '>=3.0.6,<4.0a0'
+    liblalinspiral: '>=5.0.2,<6.0a0'
+    liblalmetaio: '>=4.0.5,<5.0a0'
+    liblalsimulation: '>=6.1.0,<7.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/liblalinference-4.1.8-h3773ae6_0.conda
+  hash:
+    md5: e5b19fb805bd8983dec5bdc7b4a3ad9c
+    sha256: c1973fb5c47df8fa8018ea55054f6c4b7219c89bd541fb10724a3be9df4ba1cc
+  category: main
+  optional: false
+- name: liblalinspiral
+  version: 5.0.2
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    gsl: '>=2.7,<2.8.0a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalburst: '>=2.0.5,<3.0a0'
+    liblalframe: '>=3.0.6,<4.0a0'
+    liblalmetaio: '>=4.0.5,<5.0a0'
+    liblalsimulation: '>=6.1.0,<7.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/liblalinspiral-5.0.2-h3773ae6_0.conda
+  hash:
+    md5: 3ed9ee3c2cdb2c32d869ec1cb92ed1ff
+    sha256: fc1c3df1394fcf933d56a72a324c59b1e41acc0f9e084c7b86295c18e8afef7e
+  category: main
+  optional: false
+- name: liblalmetaio
+  version: 4.0.5
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblal: '>=7.6.0,<8.0a0'
+    libmetaio: '>=8.5.1,<9.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/liblalmetaio-4.0.5-hb9d3cd8_2.conda
+  hash:
+    md5: dae474381bb3c92aa62237a15d44d5d3
+    sha256: 291e16f53a9b7275d844cc34e3af632b139e2242a90f3201263b731e088ad04f
+  category: main
+  optional: false
+- name: liblalpulsar
+  version: 7.1.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    _openmp_mutex: '>=4.5'
+    cfitsio: '>=4.4.1,<4.4.2.0a0'
+    fftw: ''
+    gsl: '>=2.7,<2.8.0a0'
+    lalpulsar-data: 7.1.0
+    libgcc: '>=13'
+    liblal: '>=7.6.1,<8.0a0'
+    liblalframe: '>=3.0.6,<4.0a0'
+    liblalinference: '>=4.1.7,<5.0a0'
+    liblalsimulation: '>=6.1.0,<7.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/liblalpulsar-7.1.0-h5612f2b_0.conda
+  hash:
+    md5: 003ab59af3bc4d913d4af806e226b093
+    sha256: c49ef74a7ba1a6ca286c059541c3969bfe4e3d6bc749f0b63baec4eec8054e65
   category: main
   optional: false
 - name: liblalsimulation
@@ -2673,7 +3064,7 @@ package:
   dependencies:
     libgcc-ng: '>=12'
     libstdcxx-ng: '>=12'
-    libxml2: '>=2.12.1,<3.0.0a0'
+    libxml2: '>=2.12.1,<2.14.0a0'
     libzlib: '>=1.2.13,<2.0.0a0'
     zstd: '>=1.5.5,<1.6.0a0'
   url: https://conda.anaconda.org/conda-forge/linux-64/libllvm16-16.0.6-hb3ce162_3.conda
@@ -2707,6 +3098,20 @@ package:
   hash:
     md5: cc4687e1814ed459f3bd6d8e05251ab2
     sha256: ca17f037a0a7137874597866a171166677e4812a9a8a853007f0f582e3ff6d1d
+  category: main
+  optional: false
+- name: libmetaio
+  version: 8.5.1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc-ng: '>=12'
+    libzlib: '>=1.3.1,<2.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/libmetaio-8.5.1-h0b0be96_1003.conda
+  hash:
+    md5: 96380b4f61bbd8946f38fd1ecf54eb4e
+    sha256: ece2d119d1f5743aeb40814308b2a9a989412e9f43f9e28fac05e289fef20fa9
   category: main
   optional: false
 - name: libnghttp2
@@ -2793,7 +3198,7 @@ package:
     libgcc: '>=13'
     libglib: '>=2.82.2,<3.0a0'
     libpng: '>=1.6.44,<1.7.0a0'
-    libxml2: '>=2.13.5,<3.0a0'
+    libxml2: '>=2.13.5,<2.14.0a0'
     pango: '>=1.54.0,<2.0a0'
   url: https://conda.anaconda.org/conda-forge/linux-64/librsvg-2.58.4-h49af25d_2.conda
   hash:
@@ -3985,6 +4390,33 @@ package:
     sha256: 904b8f15597a026ebb01010412971d858341ea883d3a66062852a9a62b956932
   category: main
   optional: false
+- name: python-lalburst
+  version: 2.0.6
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    gsl: '>=2.7,<2.8.0a0'
+    libgcc: '>=13'
+    liblalburst: 2.0.6
+    ligo-segments: ''
+    lscsoft-glue: ''
+    matplotlib-base: ''
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalmetaio: '>=4.0.0'
+    python-lalsimulation: '>=6.1.0'
+    python-ligo-lw: '>=1.7.0'
+    python_abi: 3.10.*
+    scipy: ''
+    tqdm: ''
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-lalburst-2.0.6-py310h932ad9d_0.conda
+  hash:
+    md5: 3c8e7559fbdbad97134c00d51d53ec68
+    sha256: b609fc9be81446e2a4f7fb24d821bc020a61c67fd8d7ff8982408e33b77bca41
+  category: main
+  optional: false
 - name: python-lalframe
   version: 3.0.6
   manager: conda
@@ -4001,6 +4433,102 @@ package:
   hash:
     md5: ae6746c98d914d8ec6e4dfe75ae05203
     sha256: 3f6601d51b397054663fc6aeae66e804b85adb2151c2063219a521f51caa5418
+  category: main
+  optional: false
+- name: python-lalinference
+  version: 4.1.8
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    astropy-base: '>=1.1.1'
+    h5py: ''
+    healpy: '>=1.17.3'
+    libgcc: '>=13'
+    liblalinference: 4.1.8
+    ligo-segments: ''
+    lscsoft-glue: '>=1.54.1'
+    matplotlib-base: '>=1.2.0'
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalburst: '>=2.0.0'
+    python-lalinspiral: '>=5.0.0'
+    python-lalmetaio: '>=4.0.0'
+    python-lalsimulation: '>=6.1.0'
+    python-ligo-lw: '>=1.7.0'
+    python_abi: 3.10.*
+    scipy: '>=0.9.0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-lalinference-4.1.8-py310hf462985_0.conda
+  hash:
+    md5: 5b4d153ea51d14a4fe953c92ea9950a5
+    sha256: 1ab16b91d9737b577b293f1b05d318c07c594ef1f818e439a5b484e76fd77ca5
+  category: main
+  optional: false
+- name: python-lalinspiral
+  version: 5.0.2
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblalinspiral: 5.0.2
+    lscsoft-glue: ''
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalburst: '>=2.0.0'
+    python-lalframe: '>=3.0.0'
+    python-lalmetaio: '>=4.0.0'
+    python-lalsimulation: '>=6.1.0'
+    python-ligo-lw: ''
+    python_abi: 3.10.*
+    tqdm: ''
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-lalinspiral-5.0.2-py310hf462985_0.conda
+  hash:
+    md5: c25f6e9f8c62582a7ebfbfcba024a08c
+    sha256: 327a5a1263ccdfa3cee6971e0adeca60258707a0bdffda8c36693b1f198de7f0
+  category: main
+  optional: false
+- name: python-lalmetaio
+  version: 4.0.5
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=13'
+    liblalmetaio: 4.0.5
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python_abi: 3.10.*
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-lalmetaio-4.0.5-py310hf462985_2.conda
+  hash:
+    md5: 5f73b094c7d806bbe19994e01ef68750
+    sha256: 02f10f3531edefc76329a05f9b7078bf7a75f908b9e3148ac5f5999e5d0bccad
+  category: main
+  optional: false
+- name: python-lalpulsar
+  version: 7.1.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    astropy-base: ''
+    libgcc: '>=13'
+    liblalpulsar: 7.1.0
+    numpy: '>=1.19,<3'
+    python: '>=3.10,<3.11.0a0'
+    python-lal: '>=7.6.0'
+    python-lalframe: '>=3.0.0'
+    python-lalinference: '>=4.1.0'
+    python-lalsimulation: '>=6.1.0'
+    python_abi: 3.10.*
+    six: ''
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-lalpulsar-7.1.0-py310hf462985_0.conda
+  hash:
+    md5: 659ebe8fd9066dab1f551df991307c7c
+    sha256: 8f1e6ced778bce8e78a50854baee10ca7dfaa06894f7d6486ff95e2ce95faf64
   category: main
   optional: false
 - name: python-lalsimulation
@@ -4248,7 +4776,7 @@ package:
     libsqlite: '>=3.46.1,<4.0a0'
     libstdcxx: '>=13'
     libtiff: '>=4.6.0,<4.8.0a0'
-    libxml2: '>=2.12.7,<3.0a0'
+    libxml2: '>=2.12.7,<2.14.0a0'
     libzlib: '>=1.3.1,<2.0a0'
     lz4-c: '>=1.9.3,<1.10.0a0'
     nlohmann_json: '>=3.11.3,<3.11.4.0a0'
@@ -5016,7 +5544,7 @@ package:
     libstdcxx: '>=13'
     libuuid: '>=2.38.1,<3.0a0'
     libxcrypt: '>=4.4.36'
-    libxml2: '>=2.13.5,<3.0a0'
+    libxml2: '>=2.13.5,<2.14.0a0'
     libzlib: '>=1.3.1,<2.0a0'
     ncurses: '>=6.5,<7.0a0'
     openssl: '>=3.4.0,<4.0a0'
