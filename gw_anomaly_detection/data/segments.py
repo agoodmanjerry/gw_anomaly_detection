@@ -209,7 +209,13 @@ class SegmentInfo():
 
         # Get the sample segments.
         sample_segs = SegmentList([])
-        seg_ids = np.random.randint(0, len(filtered_segs), number_of_samples)
+        first_sample_length = filter[0].end - filtered_segs[0].start
+        last_sample_length = filter[-1].end - filtered_segs[-1].start
+        if first_sample_length <= window_length:
+            start_id = 1
+        if last_sample_length <= window_length:
+            last_id = len(filtered_segs) - 1
+        seg_ids = np.random.randint(start_id, last_id, number_of_samples)
         for id in seg_ids:
             try:
                 sample_st = filtered_segs[id].start
